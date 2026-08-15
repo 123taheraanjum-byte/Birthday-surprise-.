@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Bhiya Ji 🤍</title>
+<style>
+:root{--bg:#090b14;--gold:#e8c98a;--cream:#fff9ed;--ink:#24201b}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif}
+body{background:radial-gradient(circle at 50% 15%,#22243a 0,#0d0f1b 45%,#07080f 100%);color:#fff;overflow-x:hidden}
+.screen{min-height:100vh;display:none;place-items:center;padding:28px;text-align:center;position:relative;overflow:hidden}
+.screen.active{display:grid}.wrap{width:min(720px,100%);position:relative;z-index:2}
+h1{font-size:clamp(2.5rem,9vw,5.7rem);margin:.2em 0;color:var(--gold);letter-spacing:.02em}
+h2{font-size:clamp(1.7rem,6vw,3rem);margin:.2em 0}.sub{color:#ddd;line-height:1.7}
+.count{font-variant-numeric:tabular-nums;font-size:clamp(2rem,9vw,5rem);letter-spacing:.08em;color:#fff;margin:22px 0}
+button{border:1px solid rgba(232,201,138,.6);background:rgba(232,201,138,.12);color:#fff;padding:14px 24px;border-radius:999px;font:inherit;cursor:pointer;transition:.25s}
+button:hover{background:rgba(232,201,138,.25);transform:translateY(-2px)}
+.gold{color:var(--gold)}.tiny{font-size:.9rem;opacity:.7;margin-top:22px}
+.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:65px 65px;opacity:.16;animation:drift 18s linear infinite}
+@keyframes drift{to{transform:translateY(65px)}}
+.heart{position:absolute;font-size:22px;opacity:.35;animation:float 8s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-30px) rotate(8deg);opacity:.7}}
+.envelope-area{margin:30px auto 20px;width:min(330px,85vw);height:220px;position:relative;perspective:900px}
+.envelope{position:absolute;inset:25px 0 0;background:#ead8b0;border-radius:8px;box-shadow:0 18px 45px #0008;cursor:pointer}
+.envelope:before{content:"";position:absolute;inset:0;background:#d6bd88;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:8px}
+.flap{position:absolute;left:0;top:0;width:100%;height:58%;background:#f2dfb7;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:1s;z-index:4;border-radius:8px 8px 0 0}
+.envelope.open .flap{transform:rotateX(180deg)}
+.paper{position:absolute;left:7%;right:7%;bottom:10px;height:78%;background:var(--cream);color:var(--ink);border-radius:4px;padding:24px 20px;text-align:left;transform:translateY(35px);transition:1s;z-index:2;overflow:auto;box-shadow:0 8px 20px #0003}
+.envelope.open .paper{transform:translateY(-95px);z-index:5}
+.letter{max-width:700px;margin:30px auto 0;background:var(--cream);color:var(--ink);padding:clamp(28px,6vw,55px);border-radius:8px;text-align:left;box-shadow:0 20px 70px #0008;line-height:1.85;font-size:clamp(1rem,2.5vw,1.12rem)}
+.letter h3{text-align:center;font-size:1.7rem;margin-top:0;color:#80652f}.letter p{margin:0 0 1.1em}.signature{text-align:right;margin-top:25px;font-style:italic}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:20}
+.conf{position:absolute;top:-15px;width:8px;height:14px;animation:fall 3.2s linear forwards}
+@keyframes fall{to{transform:translate3d(var(--x),110vh,0) rotate(720deg);opacity:.8}}
+.fade{animation:fade .7s ease both}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:500px){.screen{padding:20px}.envelope-area{height:190px}.envelope.open .paper{transform:translateY(-75px)}}
+</style>
+</head>
+<body>
+<div id="confetti"></div>
+
+<section id="locked" class="screen active">
+  <div class="stars"></div><div class="heart" style="left:10%;top:25%">♡</div><div class="heart" style="right:12%;top:65%">✦</div>
+  <div class="wrap fade">
+    <div class="gold">A tiny secret is waiting...</div>
+    <h2>Not yet. 👀</h2>
+    <p class="sub">Come back when the clock hits<br><strong class="gold">12:00 AM</strong>.</p>
+    <div id="countdown" class="count">--:--:--</div>
+    <p class="tiny">August 16 • Asia/Kolkata</p>
+  </div>
+</section>
+
+<section id="unlocked" class="screen">
+  <div class="stars"></div><div class="wrap fade">
+    <div class="gold">12:00 AM ✨</div>
+    <h1>HAPPY<br>BIRTHDAY!</h1>
+    <h2>BH IYA JI 🤍</h2>
+    <p class="sub">Okay okay, you're officially 21 now. 😭</p>
+    <button id="surpriseBtn">Open your surprise 💌</button>
+  </div>
+</section>
+
+<section id="alone" class="screen">
+  <div class="stars"></div><div class="wrap fade">
+    <div style="font-size:4rem">🥺</div>
+    <h2>WAIT WAIT WAIT.</h2>
+    <p class="sub" style="font-size:1.25rem">
+      Please read this alone, okay?
+    </p>
+    <h2 class="gold">Please read this alone 🥺</h2>
+    <p class="sub">It's just between us. 🤍</p>
+    <button id="aloneBtn">Okay, I'm alone 🤨</button>
+  </div>
+</section>
+
+<section id="envelopeScreen" class="screen">
+  <div class="wrap fade">
+    <div class="gold">For you, bhiya ji 🤍</div>
+    <h2>There's a letter inside.</h2>
+    <div class="envelope-area">
+      <div id="envelope" class="envelope" aria-label="Open envelope">
+        <div class="paper">💌</div>
+        <div class="flap"></div>
+      </div>
+    </div>
+    <button id="openEnvelope">Open it 💌</button>
+  </div>
+</section>
+
+<section id="letterScreen" class="screen">
+  <div class="wrap fade">
+    <div class="letter">
+      <h3>Assalam alaikum bhiya ji... 🤍</h3>
+      <p>Khairiyath...</p>
+      <p>Umm.... Happy birthday! How old r u?<br>
+      Oh shi 21?!!<br>
+      Wahh.... Good for u I guess...</p>
+      <p>Anyways, Jazakallah Khair for being really good brother (tho I hate a few things about u..) I would choose u again as a brother if I have to. (hehehe ik ik cringe but life needs it a lil atleast.)</p>
+      <p>Ab mei English jhadru katho bolnako.... and no, I didn't use ChatGPT for this....</p>
+      <p>As an older brother....<br>
+      Mei aapku aur aapke baatan ku... seriously (one of the reasons I cry even after causing trouble myself 😅✌️) letu even though mei samne ni dikha thi but... I do... cause ya, u r one of my ideal people.....</p>
+      <p>Again, Jazakallah Khair for everything so far. I know I m not a good perfect sister as per u maybe... but I m trying...</p>
+      <p>May Allah bless ur upcoming years n make ur way to ur success in ease.<br>
+      Allah apku sehet aur afiyath aur tandurusti atha kare. Aameen. 🤲🏻</p>
+      <p>Acha chalo byeeee<br>
+      (felt cringe? Bleh idc)</p>
+      <p class="signature">— your annoying little sister 🤍</p>
+    </div>
+    <h2 style="margin-top:40px">Okay now you can stop pretending you weren't emotional. 😭</h2>
+    <p class="gold" style="font-size:1.2rem">Happy Birthday, bhiya ji. 🤍</p>
+  </div>
+</section>
+
+<script>
+const unlockAt = new Date("2026-08-16T00:00:00+05:30").getTime();
+const screens = ["locked","unlocked","alone","envelopeScreen","letterScreen"];
+function show(id){screens.forEach(x=>document.getElementById(x).classList.toggle("active",x===id));}
+function isUnlocked(){return localStorage.getItem("birthdayUnlocked")==="yes" || Date.now()>=unlockAt}
+function celebrate(){
+  localStorage.setItem("birthdayUnlocked","yes");
+  show("unlocked"); confetti();
+}
+function tick(){
+  if(isUnlocked()){celebrate();return}
+  let d=Math.max(0,unlockAt-Date.now());
+  let h=Math.floor(d/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);
+  document.getElementById("countdown").textContent=
+    String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+function confetti(){
+  const box=document.getElementById("confetti"); box.innerHTML="";
+  for(let i=0;i<120;i++){
+    const e=document.createElement("i"); e.className="conf";
+    e.style.left=Math.random()*100+"vw";
+    e.style.setProperty("--x",(Math.random()*220-110)+"px");
+    e.style.animationDelay=Math.random()*1.2+"s";
+    e.style.transform=`rotate(${Math.random()*360}deg)`;
+    e.style.background=["#e8c98a","#fff","#d8a7b1","#9bb7d4"][i%4];
+    box.appendChild(e);
+  }
+  setTimeout(()=>box.innerHTML="",5000);
+}
+document.getElementById("surpriseBtn").onclick=()=>show("alone");
+document.getElementById("aloneBtn").onclick=()=>show("envelopeScreen");
+document.getElementById("openEnvelope").onclick=()=>{
+  document.getElementById("envelope").classList.add("open");
+  document.getElementById("openEnvelope").textContent="Read your letter 🤍";
+  setTimeout(()=>show("letterScreen"),1100);
+};
+tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>
